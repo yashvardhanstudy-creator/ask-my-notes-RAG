@@ -1,0 +1,9 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "num_chunks": 34,
+  "dim": 384,
+  "dtype": "float32",
+  "max_seq_length": 256,
+  "normalized": true,
+  "chunks_file": "chunks.json"
+}

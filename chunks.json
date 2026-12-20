@@ -1,0 +1,240 @@
+[
+  {
+    "id": "Discrete_Logarithmic_Problem.md::0",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Primitive Roots",
+    "type": "prose",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Primitive Roots]\nFrom Euler's theorem, we have:\n\n$$a^{\\phi(n)} \\bmod n = 1$$\n\nwhere $\\phi(n)$ is Euler's totient function.\n\nConsider $a^m \\equiv 1 \\pmod{n}$ with $\\gcd(a, n) = 1$:\n- Such a positive integer $m$ must exist for $m = \\phi(n)$, though the smallest $m$ may be smaller.\n- Once powers reach $m$, the cycle repeats.\n- If the smallest such $m$ is $m = \\phi(n)$, then $a$ is called a **primitive root** modulo $n$.\n- If $p$ is prime, then successive powers of a primitive root $a$ generate the multiplicative group modulo $p$.\n- Primitive roots are useful in cryptography, but they are relatively hard to find."
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::1",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Powers mod 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Powers mod 19]\n| $a$ | $a^2$ | $a^3$ | $a^4$ | $a^5$ | $a^6$ | $a^7$ | $a^8$ | $a^9$ | $a^{10}$ | $a^{11}$ | $a^{12}$ | $a^{13}$ | $a^{14}$ | $a^{15}$ | $a^{16}$ | $a^{17}$ | $a^{18}$ |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| 2 | 4 | 8 | 16 | 13 | 7 | 14 | 9 | 18 | 17 | 15 | 11 | 3 | 6 | 12 | 5 | 10 | 1 |\n| 3 | 9 | 8 | 5 | 15 | 7 | 2 | 6 | 18 | 16 | 10 | 11 | 14 | 4 | 12 | 17 | 13 | 1 |\n| 4 | 16 | 7 | 9 | 17 | 11 | 6 | 5 | 1 | 4 | 16 | 7 | 9 | 17 | 11 | 6 | 5 | 1 |\n| 5 | 6 | 11 | 17 | 9 | 7 | 16 | 4 | 1 | 5 | 6 | 11 | 17 | 9 | 7 | 16 | 4 | 1 |\n| 6 | 17 | 7 | 4 | 5 | 11 | 9 | 16 | 1 | 6 | 17 | 7 | 4 | 5 | 11 | 9 | 16 | 1 |\n| 7 | 11 | 1 | 7 | 11 | 1 | 7 | 11 | 1 | 7 | 11 | 1 | 7 | 11 | 1 | 7 | 11 | 1 |\n| 8 | 7 | 18 | 11 | 12 | 1 | 8 | 7 | 18 | 11 | 12 | 1 | 8 | 7 | 18 | 11 | 12 | 1 |\n| 9 | 5 | 7 | 6 | 16 | 11 | 4 | 17 | 1 | 9 | 5 | 7 | 6 | 16 | 11 | 4 | 17 | 1 |\n| 10 | 5 | 12 | 6 | 3 | 11 | 15 | 17 | 18 | 9 | 14 | 7 | 13 | 16 | 8 | 4 | 2 | 1 |\n| 11 | 7 | 1 | 11 | 7 | 1 | 11 | 7 | 1 | 11 | 7 | 1 | 11 | 7 | 1 | 11 | 7 | 1 |\n| 12 | 11 | 18 | 7 | 8 | 1 | 12 | 11 | 18 | 7 | 8 | 1 | 12 | 11 | 18 | 7 | 8 | 1 |\n| 13 | 17 | 12 | 4 | 14 | 11 | 10 | 16 | 18 | 6 | 2 | 7 | 15 | 5 | 8 | 9 | 3 | 1 |\n| 14 | 6 | 8 | 17 | 10 | 7 | 3 | 4 | 18 | 5 | 13 | 11 | 2 | 9 | 12 | 16 | 15 | 1 |\n| 15 | 16 | 12 | 9 | 2 | 11 | 13 | 5 | 18 | 4 | 3 | 7 | 10 | 17 | 8 | 6 | 14 | 1 |\n| 16 | 9 | 11 | 5 | 4 | 7 | 17 | 6 | 1 | 16 | 9 | 11 | 5 | 4 | 7 | 17 | 6 | 1 |\n| 17 | 4 | 11 | 16 | 6 | 7 | 5 | 9 | 1 | 17 | 4 | 11 | 16 | 6 | 7 | 5 | 9 | 1 |\n| 18 | 1 | 18 | 1 | 18 | 1 | 18 | 1 | 18 | 1 | 18 | 1 | 18 | 1 | 18 | 1 | 18 | 1 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::2",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms",
+    "type": "prose",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms]\nThe inverse problem to modular exponentiation is to find the **discrete logarithm** of a number modulo $p$: that is, to find $i$ such that:\n\n$$b = a^i \\pmod{p}$$\n\nThis is written as:\n\n$$i = \\text{dlog}_{a,p}(b)$$\n\n- If $a$ is a primitive root modulo $p$, then the discrete logarithm always exists; otherwise, it may not.\n- Example (no solution): $x = \\log_3(4) \\pmod{13}$ has no answer.\n- Example (solution exists): $x = \\log_2(3) \\pmod{13} = 4$ (found by trying successive powers).\n- While modular exponentiation is relatively easy, finding discrete logarithms is generally a hard problem."
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::3",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (a) Discrete logarithms to the base 2, modulo 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (a) Discrete logarithms to the base 2, modulo 19]\n| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| $\\log_{2,19}(a)$ | 18 | 1 | 13 | 2 | 16 | 14 | 6 | 3 | 8 | 17 | 12 | 15 | 5 | 7 | 11 | 4 | 10 | 9 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::4",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (b) Discrete logarithms to the base 3, modulo 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (b) Discrete logarithms to the base 3, modulo 19]\n| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| $\\log_{3,19}(a)$ | 18 | 7 | 1 | 14 | 4 | 8 | 6 | 3 | 2 | 11 | 12 | 15 | 17 | 13 | 5 | 10 | 16 | 9 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::5",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (c) Discrete logarithms to the base 10, modulo 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (c) Discrete logarithms to the base 10, modulo 19]\n| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| $\\log_{10,19}(a)$ | 18 | 17 | 5 | 16 | 2 | 4 | 12 | 15 | 10 | 1 | 6 | 3 | 13 | 11 | 7 | 14 | 8 | 9 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::6",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (d) Discrete logarithms to the base 13, modulo 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (d) Discrete logarithms to the base 13, modulo 19]\n| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| $\\log_{13,19}(a)$ | 18 | 11 | 17 | 4 | 14 | 10 | 12 | 15 | 16 | 7 | 6 | 3 | 1 | 5 | 13 | 8 | 2 | 9 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::7",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (e) Discrete logarithms to the base 14, modulo 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (e) Discrete logarithms to the base 14, modulo 19]\n| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| $\\log_{14,19}(a)$ | 18 | 13 | 7 | 8 | 10 | 2 | 6 | 3 | 14 | 5 | 12 | 15 | 11 | 1 | 17 | 16 | 4 | 9 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::8",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (f) Discrete logarithms to the base 15, modulo 19",
+    "type": "table",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > Discrete Logarithms mod 19 > (f) Discrete logarithms to the base 15, modulo 19]\n| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| $\\log_{15,19}(a)$ | 18 | 5 | 11 | 10 | 8 | 16 | 12 | 15 | 4 | 13 | 6 | 3 | 7 | 17 | 1 | 2 | 14 | 9 |"
+  },
+  {
+    "id": "Discrete_Logarithmic_Problem.md::9",
+    "source": "Discrete_Logarithmic_Problem.md",
+    "section": "Primitive Roots and the Discrete Logarithm Problem > References",
+    "type": "prose",
+    "text": "[Primitive Roots and the Discrete Logarithm Problem > References]\n- PowerPoint Slides: *Cryptography and Network Security* by William Stallings."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::0",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Motivation for Elliptic Curve Cryptography",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Motivation for Elliptic Curve Cryptography]\nPublic-key (asymmetric) cryptographic algorithms play an important role in providing security services:\n\n* Key management\n* Confidentiality\n* User authentication\n* Digital signatures\n\nPublic-key cryptography systems rely on the computational hardness of mathematical problems:\n\n* **RSA:** based on the integer factorization problem.\n* **Diffie-Hellman (DH):** based on the discrete logarithm problem.\n\n**Main problem with conventional public-key systems:**\n\n* Key sizes must be very large to meet high security requirements.\n* Larger keys result in lower speed and higher bandwidth consumption."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::1",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Motivation for Elliptic Curve Cryptography",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Motivation for Elliptic Curve Cryptography]\n**Solution:** Elliptic Curve Cryptography (ECC), which provides equivalent security with much smaller key sizes."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::2",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Introduction to Elliptic Curves: The Square Pyramid Puzzle",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Introduction to Elliptic Curves: The Square Pyramid Puzzle]\n**Puzzle:** What is the number of balls that can be piled as a square pyramid and also rearranged into a square array?\n\nLet $x$ be the height of the pyramid. The number of balls in the pyramid is:\n\n$$\n1^2 + 2^2 + 3^2 + \\dots + x^2 = \\frac{x(x+1)(2x+1)}{6}\n$$\n\nWe also want this total to be a perfect square $y^2$, giving the curve:\n\n$$\ny^2 = \\frac{x(x+1)(2x+1)}{6}\n$$\n\nCurves of this nature are called **elliptic curves**."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::3",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Method of Diophantus",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Method of Diophantus]\nThe Method of Diophantus uses a set of known points on a curve to produce new points."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::4",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Method of Diophantus > Example 1: Line through $(0, 0)$ and $(1, 1)$",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Method of Diophantus > Example 1: Line through $(0, 0)$ and $(1, 1)$]\nTwo trivial solutions to $y^2 = \\frac{x(x+1)(2x+1)}{6}$ are $(0, 0)$ and $(1, 1)$. The equation of the line through these points is:\n\n$$\ny = x\n$$\n\nSubstituting $y = x$ into the curve and rearranging terms gives:\n\n$$\nx^3 - \\frac{3}{2}x^2 + \\frac{1}{2}x = 0\n$$\n\nWe know that for any roots $a, b, c$:\n\n$$\n(x-a)(x-b)(x-c) = x^3 - (a+b+c)x^2 + (ab+bc+ac)x - abc\n$$\n\nComparing the $x^2$ coefficients with the two known roots $a = 0$ and $b = 1$:\n\n$$\n0 + 1 + x = \\frac{3}{2} \\implies x = \\frac{1}{2}\n$$\n\nThis yields the new point $\\left(\\frac{1}{2}, \\frac{1}{2}\\right)$ and, by symmetry across the $x$-axis, another point $\\left(\\frac{1}{2}, -\\frac{1}{2}\\right)$."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::5",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Method of Diophantus > Exercise: Line through $\\left(\\frac{1}{2}, -\\frac{1}{2}\\right)$ and $(1, 1)$",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Method of Diophantus > Exercise: Line through $\\left(\\frac{1}{2}, -\\frac{1}{2}\\right)$ and $(1, 1)$]\n**Problem:** Find another point on the curve using Diophantus's method with $\\left(\\frac{1}{2}, -\\frac{1}{2}\\right)$ and $(1, 1)$.\n\n**Solution:** The line through $\\left(\\frac{1}{2}, -\\frac{1}{2}\\right)$ and $(1, 1)$ is:\n\n$$\ny = 3x - 2\n$$\n\nIntersecting with the curve gives a cubic whose $x^2$ coefficient sums to $\\frac{51}{2}$:\n\n$$\n\\frac{1}{2} + 1 + x = \\frac{51}{2} \\implies x = 24, \\quad y = 70\n$$\n\nThus, with $y^2 = 70^2 = 4900$ balls, they can be arranged either as a square pyramid of height $24$ or as a $70 \\times 70$ square array."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::6",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Weierstrass Equation",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Weierstrass Equation]\nIn most situations, an elliptic curve $E$ is the graph of an equation of the form:\n\n$$\ny^2 = x^3 + Ax + B\n$$\n\nwhere $A$ and $B$ are constants. This is the **Weierstrass equation** of an elliptic curve.\n\nHere, $A, B, x,$ and $y$ belong to a field such as the rational numbers ($\\mathbb{Q}$), real numbers ($\\mathbb{R}$), complex numbers ($\\mathbb{C}$), prime finite fields ($\\mathbb{F}_p$), or binary Galois fields ($GF(2^m)$). If $K$ is the field where $A, B \\in K$, we say $E$ is defined over $K$."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::7",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Weierstrass Equation > Points on an Elliptic Curve",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Weierstrass Equation > Points on an Elliptic Curve]\nFor points with coordinates in a field $L$, we write $E(L)$. By definition, this set always includes the **point at infinity** $\\mathcal{O}$:\n\n$$\nE(L) = \\{\\mathcal{O}\\} \\cup \\{(x, y) \\in L \\times L \\mid y^2 = x^3 + Ax + B\\}\n$$\n\nFor an elliptic curve to be non-singular (no cusps or self-intersections) and form a group, it must satisfy:\n\n$$\n4A^3 + 27B^2 \\neq 0\n$$"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::8",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve]\nGiven an elliptic curve $E: y^2 = x^3 + Ax + B$ and two points $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$ on $E$, we define point addition $P_1 + P_2 = P_3$ geometrically:\n\n1. Draw a line $L$ through $P_1$ and $P_2$.\n2. Find the third intersection point $P_3'$ with the curve.\n3. Reflect $P_3'$ across the $x$-axis to obtain $P_3$."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::9",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve > Case I: $P_1 \\neq P_2$ and neither point is $\\mathcal{O}$",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve > Case I: $P_1 \\neq P_2$ and neither point is $\\mathcal{O}$]\n* If $x_1 = x_2$ (vertical line, i.e., $P_2 = -P_1$), then $P_1 + P_2 = \\mathcal{O}$.\n* If $x_1 \\neq x_2$, the slope of the line $L$ passing through $P_1$ and $P_2$ is:\n\n$$\nm = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\n\nThe line equation is $y = m(x - x_1) + y_1$. Substituting into $E$ gives:\n\n$$\n(m(x - x_1) + y_1)^2 = x^3 + Ax + B \\implies 0 = x^3 - m^2x^2 + \\dots\n$$\n\nUsing Vieta's formula for the sum of the three roots ($x_1 + x_2 + x_3 = m^2$) and reflecting across the $x$-axis yields $P_3 = (x_3, y_3)$:\n\n$$\nx_3 = m^2 - x_1 - x_2, \\qquad y_3 = m(x_1 - x_3) - y_1\n$$"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::10",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve > Case II: Point Doubling ($P_1 = P_2 = (x_1, y_1)$)",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve > Case II: Point Doubling ($P_1 = P_2 = (x_1, y_1)$)]\nWhen the two points coincide, $L$ is the **tangent line** to the curve at $P_1$.\n\n* If $y_1 = 0$ (vertical tangent), then $P_1 + P_1 = 2P_1 = \\mathcal{O}$.\n* If $y_1 \\neq 0$, implicit differentiation gives $2y \\frac{dy}{dx} = 3x^2 + A$, so the slope is:\n\n$$\nm = \\frac{3x_1^2 + A}{2y_1}\n$$\n\nSubstituting the tangent line $y = m(x - x_1) + y_1$ into $E$ and reflecting across the $x$-axis gives:\n\n$$\nx_3 = m^2 - 2x_1, \\qquad y_3 = m(x_1 - x_3) - y_1\n$$"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::11",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve > Case III: Identity Element ($P_2 = \\mathcal{O}$)",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Adding Points on an Elliptic Curve > Case III: Identity Element ($P_2 = \\mathcal{O}$)]\n$$\nP_1 + \\mathcal{O} = P_1\n$$"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::12",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Group Law",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Group Law]\nPoint addition on an elliptic curve $E$ satisfies:\n\n* **Commutativity:** $P_1 + P_2 = P_2 + P_1$ for all $P_1, P_2 \\in E$.\n* **Identity:** $P + \\mathcal{O} = P$ for all $P \\in E$.\n* **Inverses:** For every $P \\in E$, there exists $P' = -P \\in E$ such that $P + (-P) = \\mathcal{O}$.\n* **Associativity:** $(P_1 + P_2) + P_3 = P_1 + (P_2 + P_3)$ for all $P_1, P_2, P_3 \\in E$.\n\nThus, the points on $E$ form an **additive abelian group** with $\\mathcal{O}$ as the identity element."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::13",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Scalar Multiplication (Integer Times a Point)",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Scalar Multiplication (Integer Times a Point)]\nLet $k$ be a positive integer and $P \\in E$. Then:\n\n$$\nkP = \\underbrace{P + P + \\dots + P}_{k \\text{ times}}\n$$\n\n**Efficient computation (double-and-add / successive doubling):**\n\nFor example, to compute $19P$:\n\n* Compute $2P$, $4P = 2P + 2P$, $8P = 4P + 4P$, $16P = 8P + 8P$.\n* Combine: $19P = 16P + 2P + P$.\n\nOver the rational numbers, coordinate sizes grow very rapidly. Cryptography solves this by working over **finite fields**."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::14",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography]\nElliptic curve systems were first proposed for cryptography independently in 1985 by **Neal Koblitz** and **Victor Miller**."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::15",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Why Finite Fields?",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Why Finite Fields?]\nElliptic curves over the real numbers are slow, infinite, and suffer from rounding errors. Cryptographic schemes require fast and exact arithmetic, so they primarily use two types of finite fields:\n\n* **Prime fields** $\\mathbb{F}_p$, where $p$ is a prime number.\n* **Binary fields** $\\mathbb{F}_{2^m}$ (i.e., $GF(2^m)$), where $m$ is a positive integer."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::16",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 1: Elliptic Curve over $\\mathbb{F}_{23}$",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 1: Elliptic Curve over $\\mathbb{F}_{23}$]\nConsider $E: y^2 = x^3 + x$ over $\\mathbb{F}_{23}$ ($A = 1, B = 0$).\n\nCheck whether $(9, 5)$ lies on the curve:\n\n$$\ny^2 \\bmod 23 = 25 \\bmod 23 = 2\n$$\n\n$$\n(x^3 + x) \\bmod 23 = (729 + 9) \\bmod 23 = 738 \\bmod 23 = 2\n$$\n\nSince $2 = 2$, $(9, 5)$ is on the curve.\n\nThe 23 finite points satisfying $y^2 \\equiv x^3 + x \\pmod{23}$ (excluding $\\mathcal{O}$) are:\n\n$$(0,0), (1,5), (1,18), (9,5), (9,18), (11,10), (11,13), (13,5), (13,18), (15,3), (15,20), (16,8), (16,15), (17,10), (17,13), (18,10), (18,13), (19,1), (19,22), (20,4), (20,19), (21,6), (21,17)$$"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::17",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 2: Elliptic Curve over $\\mathbb{F}_5$",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 2: Elliptic Curve over $\\mathbb{F}_5$]\n**Exercise:** Let $E$ be the curve $y^2 = x^3 + x + 1$ over $\\mathbb{F}_5$. Find all points on $E(\\mathbb{F}_5)$."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::18",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 2: Elliptic Curve over $\\mathbb{F}_5$",
+    "type": "table",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 2: Elliptic Curve over $\\mathbb{F}_5$]\n| $x$ | $x^3 + x + 1 \\pmod{5}$ | $y \\pmod{5}$ | Points on $E(\\mathbb{F}_5)$ |\n| --- | --- | --- | --- |\n| 0 | 1 | $\\pm 1 \\equiv 1, 4$ | $(0, 1), (0, 4)$ |\n| 1 | 3 | none (not a quadratic residue mod 5) | — |\n| 2 | 1 | $\\pm 1 \\equiv 1, 4$ | $(2, 1), (2, 4)$ |\n| 3 | 1 | $\\pm 1 \\equiv 1, 4$ | $(3, 1), (3, 4)$ |\n| 4 | 4 | $\\pm 2 \\equiv 2, 3$ | $(4, 2), (4, 3)$ |"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::19",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 2: Elliptic Curve over $\\mathbb{F}_5$",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curves in Cryptography > Example 2: Elliptic Curve over $\\mathbb{F}_5$]\nIncluding the point at infinity $\\mathcal{O}$, the group $E(\\mathbb{F}_5)$ has **order 9**."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::20",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Elliptic Curve Discrete Logarithm Problem (ECDLP)",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Elliptic Curve Discrete Logarithm Problem (ECDLP)]\nGiven an elliptic curve over a large finite field, a base point $P$, and the point $Q = kP$, it is computationally hard to determine the scalar $k$. This is the **Elliptic Curve Discrete Logarithm Problem (ECDLP)** and forms the security basis of ECC."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::21",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Overview of ECC Cryptosystems",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Overview of ECC Cryptosystems]\nEvery user has a **public key** (for encryption / signature verification) and a **private key** (for decryption / signature generation).\n\n* **RSA** relies on modular exponentiation.\n* **ECC** relies on elliptic curve point multiplication ($Q = dP$).\n\nCommon ECC protocols include:\n\n* **Elliptic Curve ElGamal Encryption**\n* **Elliptic Curve Diffie-Hellman (ECDH)** key exchange\n* **Elliptic Curve Digital Signature Algorithm (ECDSA)**"
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::22",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Key Pair Generation: Classical vs. ECC > Classical Discrete Logarithm Key Pair Generation",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Key Pair Generation: Classical vs. ECC > Classical Discrete Logarithm Key Pair Generation]\n* **Domain parameters:** $(p, q, g)$, where $p$ is prime and $g \\in [1, p-1]$ has order $q$.\n* **Input:** $(p, q, g)$\n* **Output:** Public key $y$ and private key $x$.\n\n1. Select private key $x \\in_R [1, q - 1]$ uniformly at random.\n2. Compute public key $y = g^x \\bmod p$.\n3. Return $(y, x)$."
+  },
+  {
+    "id": "Elliptic_Curve_Cryptography_(ECC).md::23",
+    "source": "Elliptic_Curve_Cryptography_(ECC).md",
+    "section": "Elliptic Curve Cryptography (ECC) > Key Pair Generation: Classical vs. ECC > ECC Key Pair Generation",
+    "type": "prose",
+    "text": "[Elliptic Curve Cryptography (ECC) > Key Pair Generation: Classical vs. ECC > ECC Key Pair Generation]\nLet $E$ be an elliptic curve over a finite field $\\mathbb{F}_p$, and let $P \\in E(\\mathbb{F}_p)$ be a base point of prime order $n$. The cyclic subgroup generated by $P$ is:\n\n$$\n\\langle P \\rangle = \\{\\mathcal{O}, P, 2P, 3P, \\dots, (n-1)P\\}\n$$\n\n* **Public domain parameters:** $(p, E, P, n)$.\n* **Private key:** An integer $d$ selected uniformly at random from $[1, n - 1]$.\n* **Public key:** The point $Q = dP$."
+  }
+]
