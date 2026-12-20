@@ -2,7 +2,7 @@
 
 A lightweight, framework-free Retrieval-Augmented Generation (RAG) pipeline built in pure Python, NumPy, `sentence-transformers`, and the Google GenAI SDK (`gemini-2.5-flash`). It indexes cleaned Markdown study notes on cryptography (*Discrete Logarithm Problem* and *Elliptic Curve Cryptography*) and serves strictly grounded answers with inline `[source, section]` citations.
 
-This repository serves as the clean baseline before extending into **Step 6** (red-teaming with semantic/keyword mismatches, corpus poisoning, and indirect prompt injection) and **ProjectX** (a FastAPI + PostgreSQL/`pgvector` gateway with Mini-CaMeL and RobustRAG defenses).
+This branch extends into **Step 6** (red-teaming with semantic/keyword mismatches, corpus poisoning, and indirect prompt injection) and **ProjectX** (a FastAPI + PostgreSQL/`pgvector` gateway with Mini-CaMeL and RobustRAG defenses).
 
 ---
 
@@ -17,6 +17,7 @@ ask-my-notes/
 ├── step3_embed.py           # Local CPU embeddings + tokenizer diagnostics
 ├── step4_search.py          # Pure NumPy cosine similarity retriever
 ├── step5_rag.py             # Grounded Gemini Q&A with similarity gate & citations
+├── step6_break_it.py        # Experiment A, B, C red-team Attack
 ├── chunks.json              # Generated 34 chunks with section metadata
 ├── embeddings.npy           # Generated normalized matrix: (34, 384) float32
 ├── embeddings_meta.json     # Model name & index metadata
